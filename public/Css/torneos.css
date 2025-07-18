@@ -1,0 +1,102 @@
+/* Estilos generales */
+:root {
+  --color-primario: #1e3c72;
+  --color-secundario: #2a5298;
+  --color-claro: #04080b;
+}
+
+
+
+h1, h2 {
+  color: var(--color-primario);
+}
+
+p {
+  color: #000000;
+}
+
+/* Estilos para la sección principal */
+
+#seccionPrincipal {
+  background-color: var(--color-claro);
+  padding: 40px;
+}
+
+.info-torneo {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.info-torneo-card {
+  background-color: #0a0909;
+  padding: 20px;
+  border: 1px solid #030000;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 45%;
+}
+
+.info-torneo-card i {
+  font-size: 24px;
+  color: var(--color-secundario);
+  margin-bottom: 10px;
+}
+
+.info-torneo-card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.info-torneo-card p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.info-torneo-card a {
+  background-color: var(--color-primario);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.info-torneo-card a:hover {
+  background-color: var(--color-secundario);
+}
+
+/* Estilos para la sección de video */
+
+.video-section {
+  margin-top: 40px;
+}
+
+video {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para la sección de reglas */
+
+.reglas-section {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.reglas-section h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.reglas-section p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}

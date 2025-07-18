@@ -1,0 +1,21 @@
+.tournament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.round {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.match {
+    border: 2px solid #333;
+    padding: 10px;
+    width: 150px;
+    text-align: center;
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
