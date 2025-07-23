@@ -1,0 +1,27 @@
+.form-container {
+  margin-top: 20px;
+}
+.form-container .card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.form-container .card-header {
+  background-color: #007bff;
+  color: #ffffff;
+  padding: 10px;
+  border-radius: 10px 10px 0 0;
+}
+.form-container .card-header h2 {
+  margin: 0;
+}
+.form-container .card-body {
+  padding: 20px;
+}
+.form-container .form-group {
+  margin-bottom: 15px;
+}
+.form-container .btn-primary {
+  background-color: #007bff;
+  border: none;
+}
