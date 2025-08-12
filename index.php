@@ -1,3 +1,35 @@
+<?php
+session_start();
+
+// Sistema de routing para el área del usuario
+if (isset($_GET['page'])) {
+    $page = $_GET['page'];
+    $userPages = [
+        'dashboard' => 'vista/usuario/dashboard.php',
+        'torneos-disponibles' => 'vista/usuario/torneos-disponibles.php',
+        'mis-inscripciones' => 'vista/usuario/mis-inscripciones.php',
+        'mis-resultados' => 'vista/usuario/mis-resultados.php',
+        'calendario-torneos' => 'vista/usuario/calendario-torneos.php',
+        'mi-perfil' => 'vista/usuario/perfil.php',
+        'inscribir-torneo' => 'vista/usuario/inscribir-torneo.php'
+    ];
+    
+    // Si es una página del usuario y existe el archivo, incluirla
+    if (array_key_exists($page, $userPages)) {
+        // Verificar si el usuario está logueado para acceder al área del usuario
+        if (!isset($_SESSION['usuario'])) {
+            header("Location: login.php");
+            exit();
+        }
+        
+        // Incluir la página solicitada si existe
+        if (file_exists($userPages[$page])) {
+            include $userPages[$page];
+            exit();
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>

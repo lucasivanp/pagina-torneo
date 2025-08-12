@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +16,16 @@
 </head>   
 <body >
     <?php include 'vista/admin/layout/header.php'; ?>
+    
+    <?php if(isset($_GET['logout']) && $_GET['logout'] == 'success'): ?>
+    <div class="container mt-3">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> Has cerrado sesión exitosamente.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+    <?php endif; ?>
+    
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-4">
