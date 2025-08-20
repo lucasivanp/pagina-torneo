@@ -17,13 +17,15 @@ body {
 
 /* Estilos del menú */
 nav {
+    backdrop-filter: blur (30px);
     background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
     width: 100%;
     padding: 15px 0;
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0px 30px rgba(227,228, 237, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.18);
 }
 
 nav .contenedor {

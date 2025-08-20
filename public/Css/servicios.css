@@ -1,0 +1,346 @@
+/* Estilos para la página de Servicios */
+
+/* Contenedor principal */
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Título principal */
+.contenedor h1 {
+    text-align: center;
+    color: #1e3c72;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    font-family: 'Agbalumo', cursive;
+}
+
+/* Descripción */
+.contenedor p {
+    color: #455a84;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Sección de servicios */
+.Divisorservicios {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(30, 60, 114, 0.1);
+    margin-bottom: 30px;
+    border: 1px solid rgba(30, 60, 114, 0.1);
+}
+
+.Divisorservicios h1 {
+    color: #1e3c72;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.Divisorservicios p {
+    color: #455a84;
+    text-align: center;
+    margin-bottom: 25px;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+/* Tabla de servicios */
+.Divisorservicios table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(30, 60, 114, 0.1);
+}
+
+.Divisorservicios th {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 20px;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.Divisorservicios td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #e3f2fd;
+    color: #455a84;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.Divisorservicios tr:hover td {
+    background: rgba(30, 60, 114, 0.05);
+    color: #1e3c72;
+    transform: translateX(5px);
+}
+
+.Divisorservicios tr:last-child td {
+    border-bottom: none;
+}
+
+/* Servicios destacados */
+.servicios-destacados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.servicio-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(30, 60, 114, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(30, 60, 114, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(30, 60, 114, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.servicio-card:hover::before {
+    left: 100%;
+}
+
+.servicio-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(30, 60, 114, 0.2);
+}
+
+.servicio-card i {
+    font-size: 3.5rem;
+    color: #1e3c72;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.servicio-card h3 {
+    color: #1e3c72;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.servicio-card p {
+    color: #455a84;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.servicio-precio {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+}
+
+/* Botón de acción */
+.btn-servicio {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.btn-servicio:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 60, 114, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+/* Información adicional */
+.info-adicional {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    margin: 40px 0;
+    box-shadow: 0 10px 30px rgba(30, 60, 114, 0.3);
+}
+
+.info-adicional h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.info-adicional p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* Horarios de atención */
+.horarios-servicios {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+    border: 1px solid rgba(30, 60, 114, 0.1);
+}
+
+.horarios-servicios h3 {
+    color: #1e3c72;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.horarios-servicios ul {
+    list-style: none;
+    padding: 0;
+}
+
+.horarios-servicios li {
+    color: #455a84;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(30, 60, 114, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.horarios-servicios li:last-child {
+    border-bottom: none;
+}
+
+.horarios-servicios .dia {
+    font-weight: 600;
+    color: #1e3c72;
+}
+
+.horarios-servicios .hora {
+    color: #2a5298;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contenedor h1 {
+        font-size: 2.5rem;
+    }
+    
+    .Divisorservicios {
+        padding: 30px 20px;
+    }
+    
+    .Divisorservicios h1 {
+        font-size: 2rem;
+    }
+    
+    .servicios-destacados {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .Divisorservicios table {
+        font-size: 0.9rem;
+    }
+    
+    .Divisorservicios th,
+    .Divisorservicios td {
+        padding: 15px;
+    }
+    
+    .info-adicional {
+        padding: 30px 20px;
+    }
+    
+    .info-adicional h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.servicio-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.servicio-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.servicio-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Efectos de hover adicionales */
+.servicio-card:hover i {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Estilos para elementos específicos */
+.servicio-destacado {
+    border: 2px solid #1e3c72;
+    background: linear-gradient(135deg, rgba(30, 60, 114, 0.05) 0%, rgba(42, 82, 152, 0.05) 100%);
+}
+
+.servicio-destacado .servicio-precio {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}

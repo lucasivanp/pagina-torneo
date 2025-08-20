@@ -24,7 +24,7 @@
     <script src="https://kit.fontawesome.com/bca6a46d3b.js" crossorigin="anonymous"></script>
     
     <!-- Estilos -->
-    <link rel="stylesheet" href="public/Css/menu.css">
+    
     <link rel="stylesheet" href="public/Css/general.css">
     <link rel="stylesheet" href="public/Css/seccionServicios.css">
 </head>

@@ -1,58 +1,58 @@
 <?php
-session_start();
+if (!isset($_SESSION)) {
+    session_start();
+}
 include_once 'modelo/modelologin.php';
+include_once dirname(__DIR__) . '/middleware/auth.php';
 
 class LoginController {
     public function index() {
-    if (isset($_SESSION['id_usuario'])) {
-        header('Location: ' . urlsite);
-        exit; // Agregar exit para detener el script
-    } else {
+        if (isset($_SESSION['login'])) {
+            // Redirigir según el rol
+            if ($_SESSION['rol'] == 'admin') {
+                header('Location: ' . urlsite . '?page=admin');
+            } else {
+                header('Location: ' . urlsite . '?page=usuario-dashboard');
+            }
+            exit;
+        }
         require "formlogin.php";
     }
-}
+
     public function login() {
-        $_modelo = new Login();
-        $_email = trim($_POST['username']);
-        $_password = trim($_POST['password']);
         if (isset($_POST['username']) && isset($_POST['password'])) {
-            if ($_modelo->login($_email, $_password)) {
-                $usuario = $_modelo->verificarUsuario($_email);
-                if ($usuario) {
-                    $_SESSION['id_usuario'] = $usuario['id'];
+            $_email = trim($_POST['username']); // Este campo es el email
+            $_password = trim($_POST['password']);
+            $_modelo = new Login();
+
+            //Usamos el metodo login del modelo que valida hash y texto plano
+            $_resultado = $_modelo->login($_email, $_password);
+
+            if ($_resultado) {
+                // Guardar datos de sesión
+                $_SESSION['login'] = true;
+                $_SESSION['id'] = $_resultado['id']; // Cambiado de usuario_id a id
+                $_SESSION['usuario'] = $_resultado['usuario'];
+                $_SESSION['email'] = $_resultado['email'];
+                $_SESSION['rol'] = $_resultado['rol'];
+
+                // Redirigir según el rol
+                if ($_resultado['rol'] == 'admin') {
                     header('Location: ' . urlsite . '?page=admin');
                 } else {
-                    header('Location: ' . urlsite . '?msg= No coinciden las credenciales');
+                    header('Location: ' . urlsite . '?page=usuario-dashboard');
                 }
+                exit;
             } else {
-                header('Location: ' . urlsite . '?msg= No coinciden las credenciales');
+                $_SESSION['error'] = "No coinciden las credenciales";
+                header('Location: ' . urlsite . '?page=login');
+                exit;
             }
         }
     }
 
     public function logout() {
-        session_destroy();
-        header('Location: ' . urlsite . '?msg= No coinciden las credenciales');
+        Auth::logout();
     }
-
-    public function verificarUsuario($usuario) {
-        $login = new Login();
-        return $login->verificarUsuario($usuario);
-    }
-
-    public function verificarCredenciales($usuario, $clave) {
-        $login = new Login();
-        return $login->verificarCredenciales($usuario, $clave);
-    }
-
-    public function verificarEmail($email) {
-        $login = new Login();
-        return $login->verificarEmail($email);
-    }
-}
-
-$loginController = new LoginController();
-if (isset($_POST['username']) && isset($_POST['password'])) {
-    $loginController->login();
 }
 ?>

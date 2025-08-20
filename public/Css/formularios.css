@@ -11,7 +11,7 @@
 
 /* Estilos para formularios */
 form {
-    max-width: 600px;
+    width: fit-content;
     margin: 20px auto;
     padding: 30px;
     background: white;
@@ -37,7 +37,7 @@ input[type="date"],
 input[type="time"],
 select,
 textarea {
-    width: 100%;
+    width: fit-content;
     padding: 12px;
     border: 2px solid #e0e0e0;
     border-radius: 8px;
@@ -72,7 +72,7 @@ textarea:focus {
 
 /* Estilos para tablas */
 table {
-        width: 100%;
+    width: fit-content;
     margin: 20px 0;
     border-collapse: collapse;
     background: white;
@@ -178,7 +178,7 @@ ul ul, ol ol, ul ol, ol ul {
 }
 
 /* Estilos para tablas responsivas */
-@media (max-width: 768px) {
+@media (width: fit-content) {
     table {
         display: block;
         overflow-x: auto;

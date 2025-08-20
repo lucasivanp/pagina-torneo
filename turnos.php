@@ -16,9 +16,7 @@
     <!--iconos-->
     <script src="https://kit.fontawesome.com/bca6a46d3b.js" crossorigin="anonymous"></script>
 
-    <link rel="stylesheet" type="text/css" href="Css/general.css">
-    <link rel="stylesheet" type="text/css" href="Css/menu.css">
-    <link rel="stylesheet" type="text/css" href="Css/formularios.css">
+    <link rel="stylesheet" type="text/css" href="public/Css/formularios.css">
 </head>
 
 <body>

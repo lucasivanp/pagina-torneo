@@ -1,27 +1,156 @@
+/* Efectos Glassmorphism - Cristal Traslúcido */
 .form-container {
   margin-top: 20px;
 }
+
 .form-container .card {
-  border: none;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  /* Efecto Glassmorphism principal */
+  background: rgba(255, 255, 255, 0.15); /* Fondo semi-transparente */
+  backdrop-filter: blur(20px); /* Desenfoque del fondo */
+  -webkit-backdrop-filter: blur(20px); /* Soporte para Safari */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
+  border-radius: 20px; /* Bordes más redondeados */
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1), /* Sombra exterior */
+    inset 0 1px 0 rgba(255, 255, 255, 0.2); /* Brillo interior sutil */
+  overflow: hidden; /* Para efectos internos */
 }
+
 .form-container .card-header {
-  background-color: #007bff;
-  color: #ffffff;
-  padding: 10px;
-  border-radius: 10px 10px 0 0;
+  /* Header con Glassmorphism */
+  background: rgba(255, 255, 255, 0.1); /* Muy transparente */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 20px 20px 0 0;
+  text-align: center;
 }
+
 .form-container .card-header h2 {
   margin: 0;
+  color: rgba(255, 255, 255, 0.9); /* Texto semi-transparente */
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
+
 .form-container .card-body {
-  padding: 20px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.05); /* Cuerpo muy sutil */
 }
+
 .form-container .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
+  position: relative;
 }
+
+/* Estilos para inputs con Glassmorphism */
+.form-container .form-control {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 12px 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.form-container .form-control:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 0 0 3px rgba(255, 255, 255, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+.form-container .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Botón con Glassmorphism */
 .form-container .btn-primary {
-  background-color: #007bff;
-  border: none;
+  background: linear-gradient(
+    135deg, 
+    rgba(0, 123, 255, 0.8) 0%, 
+    rgba(0, 86, 179, 0.8) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: white;
+  padding: 12px 30px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 
+    0 4px 16px rgba(0, 123, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.form-container .btn-primary:hover {
+  background: linear-gradient(
+    135deg, 
+    rgba(0, 123, 255, 0.9) 0%, 
+    rgba(0, 86, 179, 0.9) 100%
+  );
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 25px rgba(0, 123, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.form-container .btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 4px 16px rgba(0, 123, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Efectos adicionales para labels */
+.form-container label {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Animación de entrada */
+@keyframes glassmorphismFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    backdrop-filter: blur(20px);
+  }
+}
+
+.form-container .card {
+  animation: glassmorphismFadeIn 0.6s ease-out;
+}
+
+/* Efecto hover en la tarjeta */
+.form-container .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  .form-container .card {
+    margin: 10px;
+    border-radius: 15px;
+  }
+  
+  .form-container .card-body {
+    padding: 20px;
+  }
 }

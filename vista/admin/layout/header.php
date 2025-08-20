@@ -24,7 +24,7 @@
     <script src="https://kit.fontawesome.com/bca6a46d3b.js" crossorigin="anonymous"></script>
     
     <!-- Estilos -->
-    <link rel="stylesheet" href="public/Css/menu.css">
+    
     <link rel="stylesheet" href="public/Css/general.css">
     <link rel="stylesheet" href="public/Css/seccionServicios.css">
 </head>
@@ -32,28 +32,28 @@
     <nav class="nav-principal" aria-label="Menú principal">
         <div class="contenedor">
             <!-- Logo -->
-            <a href="inicio.php" class="imgLogo" aria-label="Inicio">
+            <a href="index.php?page=inicio" class="imgLogo" aria-label="Inicio">
                 <img src="public/imagenes/logo1.gif" alt="Logo Todo Deportes Saenz Peña" width="60" height="60">
             </a>
             <!-- Título del sitio -->
             <!-- Menú de navegación -->
             <div class="menu" role="navigation">
                 <ul>
-                    <li><a href="inicio.php" aria-current="page">Inicio</a></li>
-                    <li><a href="horarios.php">Horarios</a></li>
+                    <li><a href="index.php?page=inicio" aria-current="page">Inicio</a></li>
+                    <li><a href="index.php?page=horarios">Horarios</a></li>
                     <li>
-                        <a href="servicios.php" aria-haspopup="true">Servicios</a>
+                        <a href="index.php?page=servicios" aria-haspopup="true">Servicios</a>
                         <ul aria-label="submenú">
-                            <li><a href="turnos.php">Canchas Disponibles</a></li>
-                            <li><a href="instructores.php">Curso</a></li>
-                            <li><a href="servicios.php">Tarifas</a></li>
-                            <li><a href="Torneos.php">Torneos</a></li>
+                            <li><a href="index.php?page=turnos">Canchas Disponibles</a></li>
+                            <li><a href="index.php?page=instructores">Curso</a></li>
+                            <li><a href="index.php?page=servicios">Tarifas</a></li>
+                            <li><a href="index.php?page=torneos">Torneos</a></li>
                         </ul>
                     </li>
-                    <li><a href="instructores.php">Instructores</a></li>
-                    <li><a href="turnos.php">Turnos</a></li>
-                    <li><a href="contacto.php">Contacto</a></li>
-                    <li><a href="formlogin.php">Login</a></li>
+                    <li><a href="index.php?page=instructores">Instructores</a></li>
+                    <li><a href="index.php?page=turnos">Turnos</a></li>
+                    <li><a href="index.php?page=contacto">Contacto</a></li>
+                    <li><a href="index.php?page=login">Login</a></li>
                 </ul>
             </div>
         </div>

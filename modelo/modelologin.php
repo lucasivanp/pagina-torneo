@@ -1,78 +1,71 @@
 <?php
 require_once 'modelo/conexion.php';
-class login{
+
+class Login {
+    private $pdo;
 
     function __construct() {
-        $this->conexion = new conexion();
-        $this->conexion->conectar();
+        $this->pdo = (new Conexion())->conectar();
     }
-    public function login($email,$password)
-    {
-        $sql = "SELECT * FROM usuarios WHERE email = :email AND password = :password";
-        $stmt = $this->conexion->prepare($sql);
+
+    // Login por email - Soporta contraseñas con hash y texto plano
+    public function login($email, $password) {
+        $sql = "SELECT * FROM usuarios WHERE email = :email LIMIT 1";
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':email', $email);
-        $stmt->bindParam(':password', $password);
         $stmt->execute();
-        
-        // Verifica si se encontró al menos un registro
+
         if ($stmt->rowCount() > 0) {
-            return true; // Credenciales válidas
-        } else {
-            return false; // Credenciales inválidas
+            $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            // Primero intentar verificar como contraseña hasheada
+            if (password_verify($password, $usuario['password'])) {
+                return $usuario;
+            }
+            
+            // Si no funciona con hash, verificar como texto plano
+            // (para usuarios ingresados directamente por SQL)
+            if ($password === $usuario['password']) {
+                // Opcional: Actualizar la contraseña a hash para mayor seguridad
+                $this->actualizarPasswordAHash($usuario['id'], $password);
+                return $usuario;
+            }
         }
         
-        $stmt->close();
+        return false;
     }
     
+    // Método opcional para actualizar contraseñas de texto plano a hash
+    private function actualizarPasswordAHash($userId, $plainPassword) {
+        try {
+            $hashedPassword = password_hash($plainPassword, PASSWORD_DEFAULT);
+            $sql = "UPDATE usuarios SET password = :password WHERE id = :id";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->bindParam(':password', $hashedPassword);
+            $stmt->bindParam(':id', $userId);
+            $stmt->execute();
+        } catch (Exception $e) {
+            // Si falla la actualización, no interrumpir el login
+            // Solo registrar el error si es necesario
+        }
+    }
 
-    /**
-     * Verifica si un usuario existe en la base de datos
-     * 
-     * @param string $usuario Nombre de usuario a verificar
-     * @return bool Retorna true si el usuario existe, false en caso contrario
-     */
     public function verificarUsuario($usuario) {
         $sql = "SELECT * FROM usuarios WHERE usuario = :usuario";
-        $stmt = $this->conexion->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':usuario', $usuario);
         $stmt->execute();
-        
-        // Verifica si se encontró al menos un registro
-        if ($stmt->rowCount() > 0) {
-            return true; // El usuario existe
-        } else {
-            return false; // El usuario no existe
-        }
-        
-        $stmt->close();
+
+        return $stmt->rowCount() > 0;
     }
-    /**
-     * Verifica las credenciales de un usuario
-     * 
-     * @param string $usuario Nombre de usuario
-     * @param string $clave Contraseña del usuario
-     * @return bool Retorna true si las credenciales son válidas, false en caso contrario
-     */
-    public function verificarCredenciales($usuario, $clave) {
-        $sql = "SELECT * FROM usuarios WHERE usuario = :usuario AND clave = :clave";
-        $stmt = $this->conexion->prepare($sql);
-        $stmt->bindParam(':usuario', $usuario);
-        $stmt->bindParam(':clave', $clave);
+
+    public function verificarEmail($email) {
+        $sql = "SELECT * FROM usuarios WHERE email = :email";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindParam(':email', $email);
         $stmt->execute();
-        
-        // Verifica si se encontró al menos un registro
-        if ($stmt->rowCount() > 0) {
-            return true; // Credenciales válidas
-        } else {
-            return false; // Credenciales inválidas
-        }
-        
-        $stmt->close();
+
+        return $stmt->rowCount() > 0;
     }
-    /**
-     * Cierra la conexión a la base de datos
-     */
-    public function cerrarConexion() {
-        $this->conexion->desconectar();
-    }       
 }
+?>

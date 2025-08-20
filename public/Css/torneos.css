@@ -1,102 +1,365 @@
-/* Estilos generales */
-:root {
-  --color-primario: #1e3c72;
-  --color-secundario: #2a5298;
-  --color-claro: #04080b;
+/* Estilos para la página de Torneos */
+
+/* Contenedor principal */
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
-
-
-h1, h2 {
-  color: var(--color-primario);
+/* Título principal */
+.contenedor h1 {
+    text-align: center;
+    color: #1e3c72;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    font-family: 'Agbalumo', cursive;
 }
 
-p {
-  color: #000000;
+/* Descripción */
+.descripcion {
+    text-align: center;
+    color: #455a84;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    font-style: italic;
 }
 
-/* Estilos para la sección principal */
-
-#seccionPrincipal {
-  background-color: var(--color-claro);
-  padding: 40px;
-}
-
+/* Sección de información de torneos */
 .info-torneo {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
 }
 
+/* Tarjetas de información */
 .info-torneo-card {
-  background-color: #0a0909;
-  padding: 20px;
-  border: 1px solid #030000;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  width: 45%;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(30, 60, 114, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.info-torneo-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.info-torneo-card:hover::before {
+    left: 100%;
+}
+
+.info-torneo-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(30, 60, 114, 0.4);
 }
 
 .info-torneo-card i {
-  font-size: 24px;
-  color: var(--color-secundario);
-  margin-bottom: 10px;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #90caf9;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
 }
 
 .info-torneo-card h2 {
-  font-size: 18px;
-  margin-bottom: 10px;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 600;
 }
 
 .info-torneo-card p {
-  font-size: 14px;
-  margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    opacity: 0.9;
 }
 
-.info-torneo-card a {
-  background-color: var(--color-primario);
-  color: #fff;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+/* Botones de torneo */
+.btn-torneo {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 2px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
 }
 
-.info-torneo-card a:hover {
-  background-color: var(--color-secundario);
+.btn-torneo:hover {
+    background: rgba(255,255,255,0.3);
+    border-color: rgba(255,255,255,0.5);
+    transform: scale(1.05);
+    color: white;
+    text-decoration: none;
 }
 
-/* Estilos para la sección de video */
-
+/* Sección de video */
 .video-section {
-  margin-top: 40px;
+    margin: 50px 0;
+    text-align: center;
 }
 
-video {
-  width: 100%;
-  height: 500px;
-  object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+.video-section video {
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(30, 60, 114, 0.2);
+    max-width: 100%;
+    height: auto;
 }
 
-/* Estilos para la sección de reglas */
-
+/* Sección de reglas */
 .reglas-section {
-  margin-top: 40px;
-  padding: 20px;
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    margin: 50px 0;
+    box-shadow: 0 10px 30px rgba(30, 60, 114, 0.3);
 }
 
 .reglas-section h2 {
-  font-size: 18px;
-  margin-bottom: 10px;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 600;
 }
 
 .reglas-section p {
-  font-size: 14px;
-  margin-bottom: 20px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* Sección de torneos disponibles */
+.torneos-disponibles {
+    margin: 50px 0;
+}
+
+.torneos-disponibles h2 {
+    text-align: center;
+    color: #1e3c72;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-family: 'Agbalumo', cursive;
+}
+
+.torneos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.torneo-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(30, 60, 114, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #bbdefb;
+}
+
+.torneo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(30, 60, 114, 0.2);
+}
+
+.torneo-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.torneo-header i {
+    font-size: 2rem;
+    color: #1e3c72;
+    margin-right: 15px;
+}
+
+.torneo-header h3 {
+    color: #1e3c72;
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+.torneo-info {
+    margin-bottom: 20px;
+}
+
+.torneo-info p {
+    color: #455a84;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+}
+
+.torneo-info i {
+    margin-right: 10px;
+    color: #1e3c72;
+    width: 20px;
+}
+
+.torneo-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-inscribirse {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+}
+
+.btn-inscribirse:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(30, 60, 114, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-ver-detalles {
+    background: rgba(30, 60, 114, 0.1);
+    color: #1e3c72;
+    padding: 10px 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid #1e3c72;
+    flex: 1;
+    text-align: center;
+}
+
+.btn-ver-detalles:hover {
+    background: #1e3c72;
+    color: white;
+    text-decoration: none;
+}
+
+/* Estado del torneo */
+.torneo-estado {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.estado-activo {
+    background: #d4edda;
+    color: #155724;
+}
+
+.estado-proximo {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.estado-finalizado {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contenedor h1 {
+        font-size: 2.5rem;
+    }
+    
+    .info-torneo {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .torneos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .torneo-actions {
+        flex-direction: column;
+    }
+    
+    .reglas-section {
+        padding: 30px 20px;
+    }
+    
+    .reglas-section h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.info-torneo-card,
+.torneo-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.info-torneo-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.torneo-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.torneo-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+/* Efectos de hover adicionales */
+.info-torneo-card:hover i {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+.btn-torneo:active {
+    transform: scale(0.95);
+}
+
+/* Estilos para mensajes de estado */
+.mensaje-estado {
+    background: rgba(255, 255, 255, 0.9);
+    color: #1e3c72;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(30, 60, 114, 0.2);
 }
